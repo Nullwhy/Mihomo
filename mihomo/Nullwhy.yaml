@@ -1,6 +1,7 @@
-# Mihomo 裸核最小配置
+# Mihomo 裸核配置
 # 作者：Nullwhy
-# 更新时间: 26-08-15 00:00
+# 若发生 DNS 泄露，请检查：Windows 关闭智能多宿主名称解析 （Win+R → gpedit.msc → 计算机配置-管理模板 → 网络 → DNS客户端 → 禁用智能多宿主名称解析 → 已启用 → 应用）
+# 2026.08.29
 
 # [端口设置]
 port: 7890
@@ -32,23 +33,55 @@ geox-url:
   mmdb: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/release/country.mmdb"
   asn: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/release/GeoLite2-ASN.mmdb"
 
-# [DNS设置]
+# [DNS]
 dns:
   enable: true
   ipv6: false
   prefer-h3: false
   listen: 0.0.0.0:1053
   enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+
+  # 0. 用于解析下面所有带域名的 DoH 的纯 IP DNS
   default-nameserver:
-    - 223.5.5.5
     - 119.29.29.29
+    - 223.5.5.5
+
+  # 1. 明确国内域名、私有/局域网域名，走阿里/腾讯 DNS 直连
+  nameserver-policy:
+    "geosite:cn,private,apple":
+      - https://doh.pub/dns-query
+      - https://dns.alidns.com/dns-query
+
+  # 2. 全局默认 DNS 使用国外 DoH，并通过 #RULES 强制走规则分流（匹配 Final/Global 走代理加密解析）
   nameserver:
+    - "https://1.1.1.1/dns-query#RULES"
+    - "https://8.8.8.8/dns-query#RULES"
+
+  # 3. 用于解析订阅代理节点（Proxy Server）域名的 DNS（必须国内直连）
+  proxy-server-nameserver:
+    - 119.29.29.29
+    - 223.5.5.5
+
+  # 4. 解析到最后发现是直连时走的 DNS
+  direct-nameserver:
     - https://doh.pub/dns-query
     - https://dns.alidns.com/dns-query
+
+  # 在 direct-nameserver 存在时，依然以 nameserver-policy 优先
+  direct-nameserver-follow-policy: true
+
+  # Fake-IP 过滤名单
   fake-ip-filter:
-    - '*.lan'
-    - '+.local'
-  fake-ip-range: 198.18.0.1/16
+    - "*.lan"
+    - "*.local"
+    - "*.arpa"
+    - "time.*.com"
+    - "ntp.*.com"
+    - "+.market.xiaomi.com"
+    - "localhost.ptlogin2.qq.com"
+    - "*.msftncsi.com"
+    - "www.msftconnecttest.com"
 
 # [TUN设置]
 tun:
@@ -72,18 +105,18 @@ sniffer:
   override-destination: true
   sniff:
     HTTP:
-      ports: [80,8080-8880]
+      ports: [80, 8080-8880]
       override-destination: true
     TLS:
-      ports: [443,8443]
+      ports: [443, 8443]
     QUIC:
-      ports: [443,8443]
+      ports: [443, 8443]
 
 # [订阅节点]
 proxy-providers:
   subscribe:
     type: http
-    url: "XXXXXX"  # 订阅链接
+    url: "XXXXX"  # 订阅链接
     path: ./Server/subscribe.yaml
     interval: 86400
     health-check:
@@ -114,7 +147,7 @@ proxy-groups:
       - KR
       - SG
       - US
-      
+
   - name: "Final"
     type: select
     icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Adblock.png
