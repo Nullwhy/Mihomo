@@ -1,39 +1,39 @@
-# Mihomo 裸核配置
+# Mihomo 最小配置（适用于 Mihomo 内核）
 # 作者：Nullwhy
 # 若发生 DNS 泄露，请检查：Windows 关闭智能多宿主名称解析 （Win+R → gpedit.msc → 计算机配置-管理模板 → 网络 → DNS客户端 → 禁用智能多宿主名称解析 → 已启用 → 应用）
 # 2026.08.29
 
-# [端口设置]
-port: 7890
-socks-port: 7891
-redir-port: 7892
-mixed-port: 7893
-tproxy-port: 7894
+# [订阅节点]
+proxy-providers:
+  subscribe:
+    type: http
+    url: "XXXXX" #订阅链接
+    interval: 86400
+    health-check:
+      enable: true
+      url: https://cp.cloudflare.com/generate_204
+      interval: 1800
+      timeout: 5000
 
 # [通用设置]
-external-controller: 0.0.0.0:9090
-external-ui: ui
-geodata-loader: standard
-unified-delay: true
+external-controller: 0.0.0.0:9009
+external-ui: zashboard
+mixed-port: 7893
 allow-lan: true
-ipv6: false
+bind-address: "*"
 mode: rule
 log-level: info
+ipv6: false
+unified-delay: true
 tcp-concurrent: true
-find-process-mode: strict
-global-client-fingerprint: chrome
-
-# [数据库]
 geodata-mode: false
-geo-auto-update: true
-geo-update-interval: 24
 geox-url:
-  geoip: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/release/geoip.dat"
-  geosite: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/release/geosite.dat"
-  mmdb: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/release/country.mmdb"
-  asn: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/release/GeoLite2-ASN.mmdb"
+  mmdb: "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb"
+profile:
+  store-selected: true
+  store-fake-ip: true
 
-# [DNS]
+# [DNS设置]
 dns:
   enable: true
   ipv6: false
@@ -78,7 +78,6 @@ dns:
     - "*.arpa"
     - "time.*.com"
     - "ntp.*.com"
-    - "+.market.xiaomi.com"
     - "localhost.ptlogin2.qq.com"
     - "*.msftncsi.com"
     - "www.msftconnecttest.com"
@@ -87,21 +86,11 @@ dns:
 tun:
   enable: true
   stack: mixed
-  dns-hijack:
-    - any:53
-  auto-route: true
-  auto-detect-interface: true
-
-# [缓存设置]
-profile:
-  store-selected: true
-  store-fake-ip: true
+  dns-hijack: [any:53]
 
 # [嗅探设置]
 sniffer:
   enable: true
-  force-dns-mapping: true
-  parse-pure-ip: true
   override-destination: true
   sniff:
     HTTP:
@@ -111,19 +100,6 @@ sniffer:
       ports: [443, 8443]
     QUIC:
       ports: [443, 8443]
-
-# [订阅节点]
-proxy-providers:
-  subscribe:
-    type: http
-    url: "XXXXX"  # 订阅链接
-    path: ./Server/subscribe.yaml
-    interval: 86400
-    health-check:
-      enable: true
-      url: https://cp.cloudflare.com/generate_204
-      interval: 1800
-      timeout: 5000
 
 # [策略组]
 proxy-groups:
@@ -136,11 +112,22 @@ proxy-groups:
     interval: 1800
     lazy: true
 
+  - name: "Proxy"
+    type: url-test
+    icon: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Gallery/Color/Available.png
+    url: "https://cp.cloudflare.com/generate_204"
+    include-all: true
+    filter: "^"
+    tolerance: 50
+    interval: 1800
+    lazy: true
+
   - name: "Global"
     type: select
     icon: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Gallery/Color/Global.png
     proxies:
       - AllProxy
+      - Proxy
       - HK
       - TW
       - JP
@@ -153,9 +140,8 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Adblock.png
     proxies:
       - AllProxy
-      - Global
+      - Proxy
       - DIRECT
-      - REJECT
 
   - name: "HK"
     type: url-test
@@ -230,40 +216,35 @@ rules:
 rule-providers:
   规则修正:
     type: http
-    path: ./Ruleset/Unbreak.yaml
-    url: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Clash/Ruleset/Unbreak.yaml
+    url: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/Unbreak.yaml
     behavior: classical
     interval: 86400
     format: yaml
 
   广告拦截:
     type: http
-    path: ./Ruleset/Advertising.yaml
-    url: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Clash/Ruleset/Advertising.yaml
+    url: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/Advertising.yaml
     behavior: domain
     interval: 86400
     format: yaml
 
   Global:
     type: http
-    path: ./Ruleset/Global.yaml
-    url: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Clash/Ruleset/Global.yaml
+    url: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/Global.yaml
     behavior: classical
     interval: 86400
     format: yaml
 
   LAN:
     type: http
-    path: ./Ruleset/LAN.yaml
-    url: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Clash/Ruleset/LAN.yaml
+    url: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/LAN.yaml
     behavior: classical
     interval: 86400
     format: yaml
 
   GEOIPCN:
     type: http
-    path: ./Ruleset/GEOIPCN.yaml
-    url: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Clash/Ruleset/GEOIPCN.yaml
+    url: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/GEOIPCN.yaml
     behavior: classical
     interval: 86400
     format: yaml
