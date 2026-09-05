@@ -1,13 +1,13 @@
-# Mihomo 最小配置（适用于 Mihomo 内核）
+# Mihomo 配置（适用于 Mihomo 内核）
 # 作者：Nullwhy
 # 若发生 DNS 泄露，请检查：Windows 关闭智能多宿主名称解析 （Win+R → gpedit.msc → 计算机配置-管理模板 → 网络 → DNS客户端 → 禁用智能多宿主名称解析 → 已启用 → 应用）
-# 2026.08.29
+# 2026.09.05
 
 # [订阅节点]
 proxy-providers:
   subscribe:
     type: http
-    url: "XXXXX" #订阅链接
+    url: "  XXXXXXXXX" #订阅链接
     interval: 86400
     health-check:
       enable: true
@@ -16,9 +16,7 @@ proxy-providers:
       timeout: 5000
 
 # [通用设置]
-external-controller: 0.0.0.0:9009
-external-ui: zashboard
-mixed-port: 7893
+mixed-port: 9190
 allow-lan: true
 bind-address: "*"
 mode: rule
@@ -53,7 +51,7 @@ dns:
       - https://doh.pub/dns-query
       - https://dns.alidns.com/dns-query
 
-  # 2. 全局默认 DNS 使用国外 DoH，并通过 #RULES 强制走规则分流（匹配 Final/Global 走代理加密解析）
+  # 2. 全局默认 DNS 使用国外 DoH，并通过 #RULES 强制走规则分流
   nameserver:
     - "https://1.1.1.1/dns-query#RULES"
     - "https://8.8.8.8/dns-query#RULES"
@@ -112,22 +110,47 @@ proxy-groups:
     interval: 1800
     lazy: true
 
-  - name: "Proxy"
-    type: url-test
-    icon: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Gallery/Color/Available.png
-    url: "https://cp.cloudflare.com/generate_204"
-    include-all: true
-    filter: "^"
-    tolerance: 50
-    interval: 1800
-    lazy: true
-
   - name: "Global"
     type: select
     icon: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Gallery/Color/Global.png
     proxies:
       - AllProxy
-      - Proxy
+      - HK
+      - TW
+      - JP
+      - KR
+      - SG
+      - US
+
+  - name: "Google"
+    type: select
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Google.png
+    proxies:
+      - AllProxy
+      - HK
+      - TW
+      - JP
+      - KR
+      - SG
+      - US
+
+  - name: "Microsoft"
+    type: select
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Microsoft.png
+    proxies:
+      - AllProxy
+      - HK
+      - TW
+      - JP
+      - KR
+      - SG
+      - US
+
+  - name: "Media"
+    type: select
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/StreamingSE.png
+    proxies:
+      - AllProxy
       - HK
       - TW
       - JP
@@ -140,7 +163,6 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Adblock.png
     proxies:
       - AllProxy
-      - Proxy
       - DIRECT
 
   - name: "HK"
@@ -207,6 +229,9 @@ proxy-groups:
 rules:
   - RULE-SET,规则修正,DIRECT
   - RULE-SET,广告拦截,REJECT
+  - RULE-SET,Google,Google
+  - RULE-SET,Microsoft,Microsoft
+  - RULE-SET,Media,Media
   - RULE-SET,Global,Global
   - RULE-SET,LAN,DIRECT
   - RULE-SET,GEOIPCN,DIRECT
@@ -225,6 +250,27 @@ rule-providers:
     type: http
     url: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/Advertising.yaml
     behavior: domain
+    interval: 86400
+    format: yaml
+
+  Google:
+    type: http
+    url: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/Google.yaml
+    behavior: classical
+    interval: 86400
+    format: yaml
+
+  Microsoft:
+    type: http
+    url: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/Microsoft.yaml
+    behavior: classical
+    interval: 86400
+    format: yaml
+
+  Media:
+    type: http
+    url: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/GlobalMedia.yaml
+    behavior: classical
     interval: 86400
     format: yaml
 
