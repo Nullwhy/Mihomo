@@ -1,17 +1,16 @@
-# Mihomo 配置（适用于 Mihomo 内核）
+# Mihomo 配置（适用于 Meta 内核）
 # 作者：Nullwhy
-# 若发生 DNS 泄露，请检查：Windows 关闭智能多宿主名称解析 （Win+R → gpedit.msc → 计算机配置-管理模板 → 网络 → DNS客户端 → 禁用智能多宿主名称解析 → 已启用 → 应用）
-# 2026.09.05
+# 更新时间：2026.09.08
 
 # [订阅节点]
 proxy-providers:
   subscribe:
     type: http
-    url: "  XXXXXXXXX" #订阅链接
+    url: "Subscription link"
     interval: 86400
     health-check:
       enable: true
-      url: https://cp.cloudflare.com/generate_204
+      url: http://www.gstatic.com/generate_204
       interval: 1800
       timeout: 5000
 
@@ -104,7 +103,7 @@ proxy-groups:
   - name: "AllProxy"
     type: select
     icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/China.png
-    url: "https://cp.cloudflare.com/generate_204"
+    url: "http://www.gstatic.com/generate_204"
     include-all: true
     filter: "^"
     interval: 1800
@@ -168,7 +167,7 @@ proxy-groups:
   - name: "HK"
     type: url-test
     icon: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Gallery/Color/HK.png
-    url: "https://cp.cloudflare.com/generate_204"
+    url: "http://www.gstatic.com/generate_204"
     include-all: true
     filter: "香港|港|🇭🇰|HK|(?i)Hong"
     tolerance: 50
@@ -178,7 +177,7 @@ proxy-groups:
   - name: "TW"
     type: url-test
     icon: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Gallery/Color/TW.png
-    url: "https://cp.cloudflare.com/generate_204"
+    url: "http://www.gstatic.com/generate_204"
     include-all: true
     filter: "台湾|台|TW|🇹🇼|(?i)Taiwan"
     tolerance: 50
@@ -188,7 +187,7 @@ proxy-groups:
   - name: "JP"
     type: url-test
     icon: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Gallery/Color/JP.png
-    url: "https://cp.cloudflare.com/generate_204"
+    url: "http://www.gstatic.com/generate_204"
     include-all: true
     filter: "日本|日|JP|🇯🇵|(?i)Japan"
     tolerance: 50
@@ -198,7 +197,7 @@ proxy-groups:
   - name: "KR"
     type: url-test
     icon: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Gallery/Color/KR.png
-    url: "https://cp.cloudflare.com/generate_204"
+    url: "http://www.gstatic.com/generate_204"
     include-all: true
     filter: "韩国|韩|KR|🇰🇷|(?i)Korea"
     tolerance: 50
@@ -208,7 +207,7 @@ proxy-groups:
   - name: "SG"
     type: url-test
     icon: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Gallery/Color/SG.png
-    url: "https://cp.cloudflare.com/generate_204"
+    url: "http://www.gstatic.com/generate_204"
     include-all: true
     filter: "新加坡|狮|SG|🇸🇬|(?i)Singapore"
     tolerance: 50
@@ -218,7 +217,7 @@ proxy-groups:
   - name: "US"
     type: url-test
     icon: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Gallery/Color/US.png
-    url: "https://cp.cloudflare.com/generate_204"
+    url: "http://www.gstatic.com/generate_204"
     include-all: true
     filter: "美国|美|US|🇺🇸|(?i)States"
     tolerance: 50
