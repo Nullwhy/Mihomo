@@ -218,8 +218,8 @@ proxy-groups:
 # [本地规则]
 rules:
   - RULE-SET,规则修正,DIRECT
-  - RULE-SET,Oracle,DIRECT
   - RULE-SET,广告拦截,REJECT
+  - RULE-SET,Oracle,DIRECT
   - RULE-SET,Google,Google
   - RULE-SET,Microsoft,Microsoft
   - RULE-SET,Media,Media
