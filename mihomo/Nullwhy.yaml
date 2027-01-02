@@ -1,9 +1,11 @@
-# Mihomo 配置（适用于 Mihomo 内核）
+# Mihomo/Mate
 # 作者：Nullwhy
-# 更新时间：2026.12.18
+# 更新时间：2027.01.02
 
 # [通用设置]
 mixed-port: 9190
+port: 9191
+socks-port: 9192
 allow-lan: true
 bind-address: "*"
 mode: rule
@@ -220,6 +222,7 @@ rules:
   - RULE-SET,规则修正,DIRECT
   - RULE-SET,广告拦截,REJECT
   - RULE-SET,Oracle,DIRECT
+  - RULE-SET,Amazon,DIRECT
   - RULE-SET,Google,Google
   - RULE-SET,Microsoft,Microsoft
   - RULE-SET,Media,Media
@@ -238,6 +241,13 @@ rule-providers:
     interval: 86400
     format: yaml
 
+  广告拦截:
+    type: http
+    url: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/Advertising.yaml
+    behavior: domain
+    interval: 86400
+    format: yaml
+
   Oracle:
     type: http
     url: https://rule.kelee.one/Clash/Oracle.yaml
@@ -245,10 +255,10 @@ rule-providers:
     interval: 86400
     format: yaml
 
-  广告拦截:
+  Amazon:
     type: http
-    url: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/Advertising.yaml
-    behavior: domain
+    url: https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/refs/heads/master/Ruleset/Clash/Amazon.yaml
+    behavior: classical
     interval: 86400
     format: yaml
 
