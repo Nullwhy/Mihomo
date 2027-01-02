@@ -227,7 +227,6 @@ rules:
   - RULE-SET,Microsoft,Microsoft
   - RULE-SET,Media,Media
   - RULE-SET,Global,Global
-  - IP-CIDR,18.226.139.252/32,DIRECT,no-resolve
   - RULE-SET,LAN,DIRECT
   - RULE-SET,GEOIPCN,DIRECT
   - MATCH,Final
