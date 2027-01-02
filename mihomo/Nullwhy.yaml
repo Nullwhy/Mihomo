@@ -34,12 +34,15 @@ dns:
     - 119.29.29.29
     - 223.5.5.5
 
-  # 1. 明确国内域名、私有/局域网域名及甲骨文域名，走阿里/腾讯 DNS 直连
+  # 1. 明确国内域名、私有/局域网域名，走阿里/腾讯 DNS 直连
   nameserver-policy:
     "geosite:cn,private,apple":
       - https://doh.pub/dns-query
       - https://dns.alidns.com/dns-query
     "+.oracle.com,+.oraclecloud.com,+.oracle.cn,+.oraclevcn.com":
+      - https://doh.pub/dns-query
+      - https://dns.alidns.com/dns-query
+    "+.amazon.com,+.amazonaws.com,+.amazon.cn,+.amzn.to":
       - https://doh.pub/dns-query
       - https://dns.alidns.com/dns-query
 
