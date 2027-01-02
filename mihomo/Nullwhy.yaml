@@ -46,10 +46,10 @@ dns:
       - https://doh.pub/dns-query
       - https://dns.alidns.com/dns-query
 
-  # 2. 全局默认 DNS 使用国外 DoH，并通过 #RULES 强制走规则分流
+  # 2. 全局默认 DNS 使用国外 DoH
   nameserver:
-    - "https://1.1.1.1/dns-query#RULES"
-    - "https://8.8.8.8/dns-query#RULES"
+    - "https://1.1.1.1/dns-query"
+    - "https://8.8.8.8/dns-query"
 
   # 3. 用于解析订阅代理节点（Proxy Server）域名的 DNS（必须国内直连）
   proxy-server-nameserver:
@@ -79,7 +79,8 @@ dns:
 tun:
   enable: true
   stack: mixed
-  dns-hijack: [any:53]
+  dns-hijack:
+    - any:53
 
 # [嗅探设置]
 sniffer:
